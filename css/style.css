@@ -1,0 +1,504 @@
+/* style.css - الأنماط الرئيسية للموقع */
+
+/* متغيرات الألوان */
+:root {
+    --primary-color: #4a6fa5;/* اللون الاساسي للموقع */
+    --secondary-color: #166088;/*الللون الثانوي*/
+    --accent-color: #ff6b6b;/*مميز للابراز*/
+    --light-color: #f8f9fa;/*خلفيات فاتحة*/
+    --dark-color: #343a40;/*نص داكن*/
+    --gray-color: #6c757d;/*نصوص ثانوية*/
+    --light-blue: #e3f2fd;/*فاتح للخلفيات*/
+    --light-purple: #f3e5f5;/*بنفسجي فاتح للخلفيات */
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);/*ظل جاهز للعناصر*/
+    --transition: all 0.3s ease;/*حركة انتقال ناعمة*/
+}
+
+/* إعدادات عامة */
+* { /*لجميع العناصر*/
+    margin: 0; /*ازالة الهوامش الافتراضية*/
+    padding: 0; /*ازالة الحشوات الافتراضية*/
+    box-sizing: border-box; /*احتساب الحجم مع الحدود*/
+}
+
+body { /*تنسيق جسم الصفحة*/
+    font-family: 'Cairo', sans-serif; /*تحديد نوع الخط*/
+    line-height: 1.6; /*تباعد بين الاسطر*/
+    color: var(--dark-color); /*لون النص*/
+    background-color: var(--light-color); /*لون الخلفية*/
+    padding-top: 76px; /*مسافة اعلى الصفحة */
+    direction: rtl; /*اتجاه النص من اليمين لليسار*/
+}
+
+html {
+    scroll-behavior: smooth; /*تمرير ناعم بين الأقسام*/
+}
+
+/*شريط التمرير*/
+::-webkit-scrollbar { /*عرض شريط التمرير*/
+    width: 10px;
+}
+
+::-webkit-scrollbar-track { /*خلفية شريط التمرير*/
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color); /*لون مقبض التمرير */
+    border-radius: 5px; /*تدوير الحواف*/
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color); /*لون المقبض عند المرور*/
+}
+
+/* ========== الهيدر والتنقل ========== */
+.sticky-top {
+    position: sticky; /*تثبيت العنصر*/
+    top: 0; /*في اعلى الصفحة*/
+    z-index: 1020; /*فوق باقي العناصر*/
+}
+
+.navbar {
+    background-color: white !important; /*لون خلفية الشريط*/
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1); /*ظل اسفل الناف بار*/
+    padding: 1rem 0; /*مسافة داخلية*/
+    transition: var(--transition); /*حركة ناعمة*/
+}
+
+.navbar-brand {
+    font-size: 1.8rem; /*حجم اسم الموقع*/
+    font-weight: 800; /*سماكة الخط*/
+    color: var(--primary-color) !important; /*لون النص*/
+}
+
+.navbar-brand i {
+    color: var(--accent-color); /*لون الايقونة*/
+}
+
+.nav-link {
+    font-weight: 600; /*سماكة النص*/
+    padding: 0.5rem 1rem !important; /*مسافة داخلية*/
+    margin: 0 0.25rem; /*مسافة خارجية*/
+    border-radius: 50px; /*جعل الزر دائري*/
+    transition: var(--transition); /*تأثير ناعم*/
+    color: var(--dark-color) !important; /*لون النص*/
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: var(--primary-color); /*ازالة الاطار*/
+    color: white !important; /*مسافة داخلية*/
+}
+
+.navbar-toggler {
+    border: none; /*ازالة الاطار*/
+    padding: 0.5rem; /*مسافة داخلية*/
+}
+
+.navbar-toggler:focus {
+    box-shadow: none; /*ازالة ظل التركيز*/
+}
+
+/* زر الوضع الليلي */
+#darkModeToggle {
+    border-radius: 50%; /*زر دائري*/
+    width: 40px; /*عرض الزر*/
+    height: 40px; /*ارتفاع الزر*/
+    display: flex;/*فلكس بوكس*/
+    align-items: center; /*محاذاة عمودية*/
+    justify-content: center; /*محاذاة افقية*/
+}
+
+/* ========== قسم الهيرو (Hero) ========== */
+.hero-section {
+    background: linear-gradient(135deg, var(--light-blue) 0%, var(--light-purple) 100%);/*خلفية متدرجة بلونين*/
+    padding: 120px 0 80px; /*مسافات داخلية من اعلى من اسفل*/
+    position: relative;  /*لتحديد مرجعية العناصر الداخلية */
+    overflow: hidden; /*اخفاء اي عناصر تخرج خارج الجسم*/
+    min-height: 85vh; /*ارتفاع القسم 85% من ارتفاع الشاشة*/
+    display: flex; /*استخدام فلكس بوكس*/
+    align-items: center; /*توسيط المحتوى عموديا*/
+}
+
+.hero-section h1 {
+    color: var(--secondary-color); /*لون العنوان*/
+    font-size: 3.5rem; /*حجم خط كبير للعنوان*/
+    font-weight: 800; /*سماكة الخط */
+    line-height: 1.2;  /*تباعد الاسطر */
+    margin-bottom: 1.5rem; /*مسافة اسفل العنوان*/
+}
+
+.hero-section .lead {
+    color: var(--gray-color); /*لون النص*/
+    font-size: 1.4rem; /*حجم النص*/
+    font-weight: 400; /*سماكة عادية*/
+    margin-bottom: 2rem; /*مسافة اسفل النص*/
+}
+
+/* صورة الهيرو */
+#heroImage {
+    max-height: 450px; /*اقصى ارتفاع للصورة*/
+    border-radius: 20px; /*تدوير حواف الصورة*/
+    box-shadow: var(--shadow); /*اضافة ظل الصورة */
+    animation: float 6s ease-in-out infinite; /*تطبيق حركة الظفو*/
+    transition: var(--transition); /*انتقال ناعم*/
+    width: 100%; /*الوضع الطبيعي للصورة*/
+    object-fit: cover; /*رفع الصورة للاعلى*/
+}
+
+#heroImage:hover {
+    transform: scale(1.02); /*تكبير بسيط عند العمود*/
+}
+
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px); /*الوضع الطبيعي للصورة */ 
+    }
+    50% { 
+        transform: translateY(-20px);  /*رفع الصورة لاعلى*/
+    }
+}
+
+/* الأزرار */
+.btn {
+    border-radius: 50px; /*جعل الزر دائري */
+    padding: 0.75rem 2rem; /*حجم الزر*/
+    font-weight: 600; /*سماكة النص*/
+    transition: var(--transition); /*حركة ناعمة*/
+    border: none; /*ازالة الاطار*/
+    display: inline-flex; /* الزر داخل فلكس بوكس*/
+    align-items: center; /*توسيط عمودي*/
+    justify-content: center; /*توسيط افقي*/
+}
+
+.btn-primary {
+    background-color: var(--primary-color); /*لون الزر الاساسي*/
+    color: white; /*لون النص*/
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color); /*تغيير اللوم عند المرور */
+    color: white; /*تثبيت لون النص*/
+    transform: translateY(-3px); /*رفع الزر لاعلى*/
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2); /*اضافة ظل*/
+}
+
+.btn-lg {
+    padding: 1rem 2.5rem; /*زر بحجم اكبر */
+    font-size: 1.2rem; /*تكبير النص*/
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-color); /*اطار بلون اساسي*/
+    color: var(--primary-color); /*لون النص*/
+    background: transparent; /*بدون الخلفية*/
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color); /*تعبئة الخلفية*/
+    color: white; /*تغيير لون النص*/
+    transform: translateY(-3px); /*رفع الزر*/
+}
+
+/* ========== قسم "عن المنصة" ========== */
+.bg-light {
+    background-color: #f8f9fa !important; /*خلفية فاتحة*/
+}
+
+.card {
+    border: none; /*ازالة الاطار*/
+    border-radius: 15px; /*تدوير الحواف*/
+    overflow: hidden; /*اخفاء الزوائد*/
+    box-shadow: var(--shadow); /*ظل للكرت*/
+    transition: var(--transition); /*حركة ناعمة*/
+}
+
+.card:hover {
+    transform: translateY(-10px); /*رفع الكرت*/
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1); /*ظل اقوى*/
+}
+
+.text-center {
+    text-align: center !important; /*توسيط النص*/
+}
+
+.card-body {
+    padding: 2rem; /*مسافة داخلية للكرت*/
+}
+
+.card-title {
+    color: var(--secondary-color); /*مسافة داخلية للكرت*/
+    margin-bottom: 1rem; /*مسافة اسفل العنوان*/
+}
+
+.card-text {
+    color: var(--gray-color); /*لون النص*/
+    line-height: 1.8; /*تباعد الاسطر*/
+}
+
+/* ========== قسم الخدمات ========== */
+#services {
+    background-color: white; /*خلفية بيضاء*/
+}
+
+#services-container {
+    gap: 1.5rem; /*مسافة بين العناصر*/
+}
+
+/* ========== قسم المقالات ========== */
+.filter-article {
+    margin: 0 5px 5px; /*مسافة خارجية*/
+    border-radius: 25px; /*تدوير الحواف*/
+    transition: var(--transition); /*حركة ناعمة*/
+}
+
+.filter-article.active {
+    background-color: var(--primary-color) !important; /*لون الزر النشط*/
+    color: white !important; /*لون النص*/
+    border-color: var(--primary-color) !important; /*لون الاطار*/
+}
+
+#articles-container {
+    gap: 1.5rem; /*مسافة بين المقالات*/
+}
+
+/* أكورديون الأسئلة الشائعة */
+.accordion-button {
+    font-weight: 600; /*سماكة النص*/
+    color: var(--secondary-color); /*لون النص*/
+    background-color: rgba(74, 111, 165, 0.05); /*خلفية خفيفة*/
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--primary-color); /*خلفية عن الفتح*/
+    color: white; /*لون النص*/
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(74, 111, 165, 0.25); /*ظل التركيز*/
+}
+
+.accordion-body {
+    background-color: #f8f9fa; /*خلفية محتوى الاكوردين*/
+}
+
+/* ========== قسم المتخصصين ========== */
+.therapist-card {
+    text-align: center; /*توسيط المحتوى*/
+    border: none; /*ازالة الاطار*/
+    border-radius: 15px; /*تدوير الحواف*/
+    padding: 2rem 1rem; /*مسافة داخلية*/
+    box-shadow: var(--shadow); /*ظل*/
+    transition: var(--transition); /*حركة ناعمة*/
+    background: white; /*خلفية بيضاء*/
+}
+
+.therapist-card:hover {
+    transform: translateY(-10px); /*رفع الكرت*/
+}
+
+
+/* ========== قسم الفيديوهات ========== */
+.video-container {
+    position: relative; /*مرجعية للعناصر*/
+    overflow: hidden; /*اخفاء الزوائد*/
+    border-radius: 15px; /*تدوير الحواف*/
+    box-shadow: var(--shadow); /*ظل */
+}
+
+#mainVideo {
+    border-radius: 15px; /*تدوير الفيديو*/
+}
+
+#video-playlist {
+    gap: 1.5rem; /*مسافة بين الفيديوهات*/
+}
+
+/* ========== نموذج الاتصال ========== */
+#contact form {
+    background: white; /*خلفية النموذج */
+    padding: 2rem; /*مسافة دائرية*/
+    border-radius: 15px; /*تدوير الحواف*/
+    box-shadow: var(--shadow); /*ظل*/
+}
+
+.form-control, .form-select {
+    border: 2px solid #e9ecef; /*اطار الحقول*/
+    border-radius: 10px; /*تدوير الحواف*/
+    padding: 0.75rem 1rem; /*حجم الحقول*/
+    font-size: 1rem; /*حجم النص*/
+    transition: var(--transition); /*حركة ناعمة*/
+    background-color: white; /*خلفية بيضاء*/
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color); /*تغيير لون الاطار*/
+    box-shadow: 0 0 0 0.25rem rgba(74, 111, 165, 0.25); /*ظل عند التركيز*/
+}
+
+.form-label {
+    font-weight: 600; /*سماكة النص*/
+    color: var(--secondary-color); /*لون العنوان*/
+    margin-bottom: 0.5rem; /*مسافة اسفل العنوان*/
+}
+
+.contact-info i {
+    width: 24px; /*عرض ثابت للايقونات*/
+}
+
+/* رسالة الحالة */
+#formMessage {
+    border-radius: 10px; /*تدوير حواف رسالة الحالة*/
+}
+
+/* ========== المودل ========== */
+.modal-content {
+    border-radius: 15px; /*تدوير حواف نافذة المودل*/
+    border: none; /*ازالة الاطار الافتراضي*/
+}
+
+.modal-header {
+    background-color: var(--primary-color); /*خلفية راس المودل باللون الاساسي*/
+    color: white; /*لون النص أبيض*/
+    border-radius: 15px 15px 0 0; /*تدوير الحواف العلوية فقط*/
+}
+
+.modal-title {
+    font-weight: 700; /*سماكة عنوان المودل*/
+}
+
+/* ========== الفوتر ========== */
+footer {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%); /*خلفية متدرجة للفوتر*/
+    color: white; /*لون النص ابيض*/
+}
+
+.social-icons a {
+    display: inline-flex; /*استخدام فلكس داخل الايقونة*/
+    align-items: center; /*توسيط عمودي*/
+    justify-content: center; /*توسيط افقي*/
+    width: 40px; /*عرض الايقونة*/
+    height: 40px; /*ارتفاع الايقونة*/
+    background: rgba(255, 255, 255, 0.1); /*خلفية شفافة*/
+    border-radius: 50%; /*جعل الايقونة دائرية*/
+    margin-left: 10px; /*مسافة بين الايقونات*/
+    transition: var(--transition); /*حركة  ناعمة*/
+}
+
+.social-icons a:hover {
+    background: var(--accent-color); /*تغيير لون الخلفية عند المرور*/
+    transform: translateY(-3px); /*رفع الايقونة للاعلى*/
+}
+
+footer a {
+    color: rgba(255, 255, 255, 0.8); /*لون الروابط شبه شفاف*/
+    transition: var(--transition); /*حركة ناعمة*/
+    text-decoration: none; /*ازالة الخط تحت الرابط*/
+}
+
+footer a:hover {
+    color: white; /*تغيير اللون عند المرور*/
+    padding-right: 5px; /*ازاحة بسيطة لليمين*/
+}
+
+.input-group .form-control {
+    border-radius: 50px 0 0 50px !important; /*تدوير الحواف اليسرى للحقل*/
+    border: 2px solid rgba(255, 255, 255, 0.2); /*اطار شفاف*/
+    background: rgba(255, 255, 255, 0.1); /*خلفية شفافة*/
+    color: white; /*لزن النص ابيض*/
+}
+
+.input-group .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7); /*النص التوضيحي لون*/
+}
+
+.input-group .btn {
+    border-radius: 0 50px 50px 0 !important; /*تدوير الحواف اليمنى للزر*/
+}
+
+/* ========== تأثيرات خاصة ========== */
+.d-none {
+    display: none !important; /*اخفاء العنصر*/
+}
+
+.mt-3 {
+    margin-top: 1rem !important; /*مسافة علوية*/
+}
+
+.text-white-50 {
+    color: rgba(255, 255, 255, 0.5) !important; /*نص ابيض شفاف*/
+}
+
+.text-decoration-none {
+    text-decoration: none !important; /*ازالة اي زخرفة للنص*/
+}
+
+.list-unstyled {
+    list-style: none !important; /*ازالة النقاط من القوائم*/
+    padding: 0 !important; /*ازالة الحشو*/
+}
+
+.bg-white-50 {
+    background-color: rgba(255, 255, 255, 0.5) !important; /*خلفية بيضاء شفافة*/
+}
+
+/* التباعد العام */
+section {
+    padding: 80px 0; /*مسافة داخلية للاقسام*/
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem !important; /*مسافة سفلية*/
+}
+
+.mb-5 {
+    margin-bottom: 3rem !important; /*مسافة سفلية اكبر*/
+}
+
+.mt-5 {
+    margin-top: 3rem !important; /*مسافة علوية*/
+}
+
+.py-5 {
+    padding-top: 3rem !important; /*مسافة داخلية من الاعلى*/
+    padding-bottom: 3rem !important; /*مسافة داخلية من الاسفل*/
+}
+
+/* ========== وضع الظلام ========== */
+[data-theme="dark"] {
+    --light-color: #121212; /*لون الخلفيات*/
+    --dark-color: #ffffff; /*لون النص*/
+    --gray-color: #b0b0b0; /*لون النص الثانوي*/
+}
+
+[data-theme="dark"] body {
+    background-color: var(--light-color); /*خلفية داكنة للصفحة*/
+    color: var(--dark-color); /*لون النص ابيض*/
+}
+
+[data-theme="dark"] .navbar {
+    background-color: #1a1a1a !important; /*خلفية داكنة للناف بار*/
+}
+
+[data-theme="dark"] .card,
+[data-theme="dark"] #contact form {
+    background-color: #2d2d2d; /*خلفي داكنة للكروت والنموذج*/
+    color: var(--dark-color); /*لون الخط*/
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background-color: #2d2d2d; /*خلفية داكنة للحقول*/
+    border-color: #444; /*لون الاطار*/
+    color: var(--dark-color); /*لون النص*/
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background-color: #2d2d2d; /*تثبيت الخلفية عند التركيز */
+    color: var(--dark-color); /*تثبيت لون النص */
+}
+
+[data-theme="dark"] .bg-light {
+    background-color: #1a1a1a !important; /*تحويل الخلفيات الفاتحة لداكنة */
+}
